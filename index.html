@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엄마표 영어 루틴</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Serif+KR:wght@400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f7f3ee;
+  --bg2:      #ede8df;
+  --bg3:      #e0d8cc;
+  --card:     #ffffff;
+  --text:     #2c2418;
+  --text2:    #6b5f50;
+  --text3:    #a89880;
+  --green:    #4a7c61;
+  --green2:   #d6ead f;
+  --greenl:   #eaf3ec;
+  --teal:     #3a7080;
+  --teal-l:   #e4f0f3;
+  --amber:    #c47c2a;
+  --amber-l:  #fdf3e3;
+  --red:      #b84040;
+  --border:   #ddd5c5;
+  --border2:  #c5baa8;
+  --shadow:   0 2px 16px rgba(44,36,24,.09);
+  --shadow2:  0 8px 40px rgba(44,36,24,.16);
+  --r:        14px;
+  --sun:      #b84040;
+  --sat:      #3a5a8c;
+  --nav-h:    56px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Gowun Dodum',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* ── NAV ─────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  height:var(--nav-h);padding:0 20px;
+  box-shadow:0 1px 8px rgba(44,36,24,.06);
+}
+.logo{
+  font-family:'DM Serif Display',serif;
+  font-size:19px;color:var(--text);letter-spacing:-.3px;
+}
+.logo em{color:var(--green);font-style:normal;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.sel{
+  font-family:'Gowun Dodum',sans-serif;font-size:13px;
+  padding:5px 10px;border:1px solid var(--border);
+  border-radius:8px;background:var(--bg);color:var(--text);
+  height:32px;cursor:pointer;
+}
+.sel:focus{outline:none;border-color:var(--green);}
+.icon-btn{
+  width:34px;height:34px;border-radius:8px;
+  border:1px solid var(--border);background:var(--bg);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:background .12s;color:var(--text2);
+}
+.icon-btn:hover{background:var(--bg2);}
+
+/* ── MAIN ────────────────────────────────────── */
+.main{max-width:900px;margin:0 auto;padding:24px 16px 80px;}
+
+/* ── SUMMARY ─────────────────────────────────── */
+.summary{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-bottom:20px;
+}
+.sum-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);
+}
+.sum-name{
+  font-size:12px;font-weight:700;color:var(--text2);
+  margin-bottom:10px;display:flex;align-items:center;gap:7px;
+}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-g{background:var(--green);}
+.dot-t{background:var(--teal);}
+.sum-stats{display:flex;gap:8px;}
+.stat{
+  background:var(--bg2);border-radius:9px;
+  padding:8px 12px;text-align:center;flex:1;
+}
+.sv{font-size:22px;font-weight:700;color:var(--text);line-height:1;}
+.sl{font-size:10px;color:var(--text3);margin-top:2px;}
+
+/* ── CALENDAR ────────────────────────────────── */
+.cal-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);box-shadow:var(--shadow);
+  overflow:hidden;margin-bottom:16px;
+}
+.cal-dow{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+.dow{
+  text-align:center;padding:9px 4px;
+  font-size:11px;font-weight:700;color:var(--text3);
+}
+.dow.sun{color:var(--sun);}
+.dow.sat{color:var(--sat);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-cell{
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  min-height:76px;padding:7px 6px;
+  cursor:pointer;transition:background .12s;
+}
+.cal-cell:nth-child(7n){border-right:none;}
+.cal-cell.empty{cursor:default;background:var(--bg2);}
+.cal-cell:not(.empty):hover{background:var(--greenl);}
+.cal-cell.today{background:#edf7f1;}
+.day-num{font-size:13px;font-weight:700;color:var(--text);line-height:1;margin-bottom:5px;}
+.cal-cell.s-sun .day-num{color:var(--sun);}
+.cal-cell.s-sat .day-num{color:var(--sat);}
+.chips{display:flex;flex-wrap:wrap;gap:3px;}
+.chip{font-size:9px;border-radius:4px;padding:1px 5px;font-weight:600;white-space:nowrap;}
+.chip-g{background:#eaf3ec;color:var(--green);}
+.chip-t{background:var(--teal-l);color:var(--teal);}
+.chip-a{background:var(--amber-l);color:var(--amber);}
+
+/* ── MONTH NOTE ──────────────────────────────── */
+.note-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 18px;
+  box-shadow:var(--shadow);margin-bottom:16px;
+}
+.note-card label{font-size:12px;color:var(--text2);display:block;margin-bottom:6px;font-weight:700;}
+.note-card textarea{
+  width:100%;font-family:'Gowun Dodum',sans-serif;font-size:13px;
+  padding:10px 12px;border:1px solid var(--border);
+  border-radius:9px;background:var(--bg);color:var(--text);
+  resize:vertical;min-height:68px;line-height:1.7;transition:border-color .15s;
+}
+.note-card textarea:focus{outline:none;border-color:var(--green);}
+
+/* ── ACTIONS ─────────────────────────────────── */
+.actions{display:flex;justify-content:flex-end;gap:10px;}
+.btn{
+  font-family:'Gowun Dodum',sans-serif;font-size:13px;font-weight:700;
+  padding:9px 18px;border-radius:9px;
+  border:1.5px solid var(--border);background:var(--card);
+  color:var(--text2);cursor:pointer;transition:all .15s;
+}
+.btn:hover{background:var(--bg2);}
+.btn-g{background:var(--green);border-color:var(--green);color:#fff;}
+.btn-g:hover{background:#3a6450;}
+
+/* ── OVERLAY ─────────────────────────────────── */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(44,36,24,.42);
+  z-index:200;align-items:center;justify-content:center;
+  padding:16px;backdrop-filter:blur(3px);
+}
+.overlay.open{display:flex;}
+
+/* ── MODAL BASE ──────────────────────────────── */
+.modal{
+  background:var(--card);border-radius:18px;
+  width:100%;max-width:520px;max-height:90vh;
+  overflow-y:auto;box-shadow:var(--shadow2);
+  animation:up .2s ease;
+}
+@keyframes up{from{transform:translateY(16px);opacity:0;}to{transform:none;opacity:1;}}
+.modal-hdr{
+  padding:18px 20px 14px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--card);z-index:2;
+}
+.modal-title{font-size:15px;font-weight:700;color:var(--text);}
+.modal-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.x-btn{
+  width:30px;height:30px;border:none;background:var(--bg2);
+  border-radius:50%;cursor:pointer;font-size:18px;color:var(--text2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .12s;
+}
+.x-btn:hover{background:var(--bg3);}
+.modal-body{padding:16px 20px 4px;}
+.modal-ftr{
+  padding:12px 20px 16px;border-top:1px solid var(--border);
+  display:flex;justify-content:flex-end;gap:8px;
+  position:sticky;bottom:0;background:var(--card);
+}
+
+/* Day modal sections */
+.sec{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+.sec-hdr{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  font-size:13px;font-weight:700;background:var(--bg2);border-bottom:1px solid var(--border);
+}
+.sec-hdr.event{background:var(--amber-l);color:var(--amber);}
+.sec-hdr.child1{color:var(--green);}
+.sec-hdr.child2{color:var(--teal);}
+.sec-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.field label{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:.3px;display:block;margin-bottom:4px;}
+.field input,.field textarea{
+  font-family:'Gowun Dodum',sans-serif;font-size:13px;
+  padding:8px 11px;border:1px solid var(--border);border-radius:7px;
+  background:var(--bg);color:var(--text);width:100%;
+  resize:vertical;line-height:1.6;transition:border-color .15s;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);}
+
+/* ── SETTINGS MODAL ──────────────────────────── */
+.settings-modal{max-width:420px;}
+.setting-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.setting-item:last-child{border-bottom:none;}
+.si-left{}
+.si-icon{font-size:20px;margin-bottom:2px;}
+.si-title{font-size:14px;font-weight:700;color:var(--text);}
+.si-desc{font-size:12px;color:var(--text3);margin-top:1px;}
+.si-btn{
+  font-family:'Gowun Dodum',sans-serif;font-size:13px;font-weight:700;
+  padding:8px 16px;border-radius:8px;cursor:pointer;border:1.5px solid;
+  white-space:nowrap;transition:all .15s;flex-shrink:0;
+}
+.si-btn-g{background:var(--greenl);color:var(--green);border-color:var(--green);}
+.si-btn-g:hover{background:var(--green);color:#fff;}
+.si-btn-b{background:#eaf1fb;color:#3a5a8c;border-color:#3a5a8c;}
+.si-btn-b:hover{background:#3a5a8c;color:#fff;}
+.si-btn-r{background:#fceaea;color:var(--red);border-color:var(--red);}
+.si-btn-r:hover{background:var(--red);color:#fff;}
+.divider{height:1px;background:var(--border);margin:8px 0;}
+.section-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.5px;margin-bottom:4px;text-transform:uppercase;}
+
+/* ── REPORT MODAL ────────────────────────────── */
+.report-modal{max-width:560px;}
+.report-pre{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:9px;padding:14px;
+  font-family:'Gowun Dodum',sans-serif;font-size:12px;
+  line-height:1.9;color:var(--text);
+  white-space:pre-wrap;word-break:break-word;
+  max-height:360px;overflow-y:auto;
+}
+.copy-ok{color:var(--green);font-size:12px;font-weight:700;display:none;}
+
+/* ── TOAST ───────────────────────────────────── */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  background:var(--text);color:#fff;
+  font-family:'Gowun Dodum',sans-serif;font-size:13px;font-weight:700;
+  padding:10px 22px;border-radius:999px;
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  white-space:nowrap;z-index:999;
+}
+.toast.show{opacity:1;}
+
+@media(max-width:540px){
+  .summary{grid-template-columns:1fr;}
+  .cal-cell{min-height:56px;}
+  .chip{font-size:8px;}
+  .modal{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">mama<em>English</em></div>
+  <div class="nav-right">
+    <select class="sel" id="yearSel"></select>
+    <select class="sel" id="monthSel">
+      <option value="0">1월</option><option value="1">2월</option><option value="2">3월</option>
+      <option value="3">4월</option><option value="4">5월</option><option value="5">6월</option>
+      <option value="6">7월</option><option value="7">8월</option><option value="8">9월</option>
+      <option value="9">10월</option><option value="10">11월</option><option value="11">12월</option>
+    </select>
+    <button class="icon-btn" onclick="openSettings()" title="설정">⚙️</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="summary" id="summary"></div>
+  <div class="cal-wrap">
+    <div class="cal-dow">
+      <div class="dow sun">일</div><div class="dow">월</div><div class="dow">화</div>
+      <div class="dow">수</div><div class="dow">목</div><div class="dow">금</div>
+      <div class="dow sat">토</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+  <div class="note-card">
+    <label>📝 이달 전체 메모</label>
+    <textarea id="noteArea" rows="3" placeholder="한 달을 돌아보며 느낀 점, 다음 달 계획 등을 자유롭게 적어요." oninput="saveNote()"></textarea>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="resetMonth()">이달 초기화</button>
+    <button class="btn btn-g" onclick="openReport()">📋 월간 보고서</button>
+  </div>
+</main>
+
+<!-- DAY MODAL -->
+<div class="overlay" id="dayOverlay" onclick="closeIfOut(event,'dayOverlay',closeDayModal)">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div><div class="modal-title" id="dayTitle"></div></div>
+      <button class="x-btn" onclick="closeDayModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="sec">
+        <div class="sec-hdr event">📅 오늘의 이벤트</div>
+        <div class="sec-body">
+          <div class="field">
+            <textarea id="f-event" rows="2" placeholder="행사, 방문, 체험 활동 등 오늘 있었던 일"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-hdr child1"><span class="dot dot-g"></span><span id="dayName1"></span></div>
+        <div class="sec-body">
+          <div class="field"><label>한글책 (쉼표로 여러 권)</label><input type="text" id="f1-kr" placeholder="예) 마법의 시간여행, 흔한남매"></div>
+          <div class="field"><label>영어책 (쉼표로 여러 권)</label><input type="text" id="f1-en" placeholder="예) Frog and Toad, Nate the Great"></div>
+          <div class="field"><label>영상</label><input type="text" id="f1-vid" placeholder="채널명 또는 제목"></div>
+          <div class="field"><label>감정 & 반응 메모</label><textarea id="f1-memo" rows="3" placeholder="오늘 첫째의 반응, 인상적인 말이나 행동"></textarea></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-hdr child2"><span class="dot dot-t"></span><span id="dayName2"></span></div>
+        <div class="sec-body">
+          <div class="field"><label>한글책 (쉼표로 여러 권)</label><input type="text" id="f2-kr" placeholder="예) 마법의 시간여행, 흔한남매"></div>
+          <div class="field"><label>영어책 (쉼표로 여러 권)</label><input type="text" id="f2-en" placeholder="예) Frog and Toad, Nate the Great"></div>
+          <div class="field"><label>영상</label><input type="text" id="f2-vid" placeholder="채널명 또는 제목"></div>
+          <div class="field"><label>감정 & 반응 메모</label><textarea id="f2-memo" rows="3" placeholder="오늘 둘째의 반응, 인상적인 말이나 행동"></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn" onclick="closeDayModal()">닫기</button>
+      <button class="btn btn-g" onclick="saveDay()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="overlay" id="settingsOverlay" onclick="closeIfOut(event,'settingsOverlay',closeSettings)">
+  <div class="modal settings-modal">
+    <div class="modal-hdr">
+      <div><div class="modal-title">⚙️ 설정</div></div>
+      <button class="x-btn" onclick="closeSettings()">×</button>
+    </div>
+    <div class="modal-body" style="padding-bottom:16px;">
+
+      <div class="section-label" style="margin-top:4px;">아이 이름 설정</div>
+      <p style="font-size:12px;color:var(--text3);margin-bottom:10px;">이름이나 별명으로 바꿔도 돼요.</p>
+      <div style="display:flex;gap:10px;margin-bottom:8px;">
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+            <span class="dot dot-g"></span>
+            <span style="font-size:12px;font-weight:700;color:var(--text);">첫째</span>
+          </div>
+          <input id="name1Input" type="text" placeholder="첫째 (18년생)"
+            style="font-family:'Gowun Dodum',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);width:100%;">
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+            <span class="dot dot-t"></span>
+            <span style="font-size:12px;font-weight:700;color:var(--text);">둘째</span>
+          </div>
+          <input id="name2Input" type="text" placeholder="둘째 (20년생)"
+            style="font-family:'Gowun Dodum',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);width:100%;">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">
+        <button class="si-btn si-btn-g" onclick="saveNames()">저장</button>
+      </div>
+
+      <div class="divider" style="margin:12px 0;"></div>
+      <div class="section-label">데이터 백업 / 복원</div>
+      <p style="font-size:12px;color:var(--text3);margin-bottom:10px;">기기를 바꾸거나 브라우저를 바꿀 때 기록을 옮겨요.</p>
+
+      <div class="setting-item">
+        <div class="si-left">
+          <div class="si-icon">📤</div>
+          <div class="si-title">내보내기</div>
+          <div class="si-desc">모든 기록을 JSON 파일로 저장해요</div>
+        </div>
+        <button class="si-btn si-btn-g" onclick="exportData()">저장하기</button>
+      </div>
+
+      <div class="setting-item">
+        <div class="si-left">
+          <div class="si-icon">📥</div>
+          <div class="si-title">가져오기</div>
+          <div class="si-desc">백업 파일을 불러와 복원해요</div>
+        </div>
+        <button class="si-btn si-btn-b" onclick="document.getElementById('importFile').click()">불러오기</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+
+      <div class="divider" style="margin-top:16px;"></div>
+      <div class="section-label" style="margin-top:12px;">이달 초기화</div>
+
+      <div class="setting-item">
+        <div class="si-left">
+          <div class="si-icon">🗑️</div>
+          <div class="si-title">이달 데이터 삭제</div>
+          <div class="si-desc">현재 보고 있는 달 기록만 삭제해요</div>
+        </div>
+        <button class="si-btn si-btn-r" onclick="resetMonthFromSettings()">초기화</button>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label" style="margin-top:12px;">전체 초기화</div>
+
+      <div class="setting-item">
+        <div class="si-left">
+          <div class="si-icon">⚠️</div>
+          <div class="si-title">전체 데이터 삭제</div>
+          <div class="si-desc">모든 달의 기록이 삭제돼요. 되돌릴 수 없어요.</div>
+        </div>
+        <button class="si-btn si-btn-r" onclick="resetAll()">전체 삭제</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="overlay" id="reportOverlay" onclick="closeIfOut(event,'reportOverlay',closeReport)">
+  <div class="modal report-modal">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">📋 월간 보고서</div>
+        <div class="modal-sub">복사해서 Claude에게 붙여넣으면 보고서를 작성해줘요</div>
+      </div>
+      <button class="x-btn" onclick="closeReport()">×</button>
+    </div>
+    <div class="modal-body" style="padding-bottom:16px;">
+      <pre class="report-pre" id="reportText"></pre>
+    </div>
+    <div class="modal-ftr">
+      <span class="copy-ok" id="copyOk">✓ 복사됐어요!</span>
+      <button class="btn" onclick="closeReport()">닫기</button>
+      <button class="btn btn-g" onclick="copyReport()">복사하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Constants ─────────────────────────────────────────────────
+const MO = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const DW = ['일','월','화','수','목','금','토'];
+const DB_KEY = 'me4_all';
+
+// ── Child Names ───────────────────────────────────────────────
+const NAME_KEY = 'me4_names';
+function loadNames() {
+  try { return JSON.parse(localStorage.getItem(NAME_KEY) || '{}'); } catch(e) { return {}; }
+}
+function getName(idx) {
+  const n = loadNames();
+  return idx===1 ? (n.n1||'첫째 (18년생)') : (n.n2||'둘째 (20년생)');
+}
+function saveNames() {
+  const v1 = document.getElementById('name1Input').value.trim();
+  const v2 = document.getElementById('name2Input').value.trim();
+  try {
+    localStorage.setItem(NAME_KEY, JSON.stringify({
+      n1: v1 || '첫째 (18년생)',
+      n2: v2 || '둘째 (20년생)'
+    }));
+  } catch(e) {}
+  closeSettings();
+  render();
+  toast('✓ 이름이 저장됐어요!');
+}
+
+// ── DB (single localStorage key) ─────────────────────────────
+function loadDB() {
+  try { return JSON.parse(localStorage.getItem(DB_KEY) || '{}'); } catch(e) { return {}; }
+}
+function saveDB(db) {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch(e) {
+    toast('저장 공간이 부족해요. 내보내기 후 정리해주세요.');
+  }
+}
+function dayKey(y,m,d) { return `${y}_${m+1}_${d}`; }
+function noteKey(y,m) { return `note_${y}_${m+1}`; }
+
+function getEntry(db,y,m,d) { return db[dayKey(y,m,d)] || null; }
+function setEntry(db,y,m,d,val) { db[dayKey(y,m,d)] = val; }
+function getNote(db,y,m) { return db[noteKey(y,m)] || ''; }
+function setNote(db,y,m,val) { db[noteKey(y,m)] = val; }
+
+// ── State ─────────────────────────────────────────────────────
+let curDay = null;
+
+function getYM() {
+  return {
+    y: parseInt(document.getElementById('yearSel').value),
+    m: parseInt(document.getElementById('monthSel').value)
+  };
+}
+function dim(y,m) { return new Date(y,m+1,0).getDate(); }
+function dow(y,m,d) { return new Date(y,m,d).getDay(); }
+
+// ── Render ────────────────────────────────────────────────────
+function render() {
+  const {y,m} = getYM();
+  const db = loadDB();
+  document.getElementById('noteArea').value = getNote(db,y,m);
+  renderSummary(y,m,db);
+  renderCal(y,m,db);
+}
+
+function countBooks(s) {
+  if (!s||!s.trim()) return 0;
+  return s.split(',').map(x=>x.trim()).filter(x=>x).length;
+}
+
+function renderSummary(y,m,db) {
+  const days = dim(y,m);
+  let s1={kr:0,en:0,vid:0}, s2={kr:0,en:0,vid:0};
+  for (let d=1;d<=days;d++) {
+    const e = getEntry(db,y,m,d);
+    if (!e) continue;
+    const c1=e.c1||{}, c2=e.c2||{};
+    s1.kr  += countBooks(c1.kr);
+    s1.en  += countBooks(c1.en);
+    s1.vid += c1.vid&&c1.vid.trim()?1:0;
+    s2.kr  += countBooks(c2.kr);
+    s2.en  += countBooks(c2.en);
+    s2.vid += c2.vid&&c2.vid.trim()?1:0;
+  }
+  document.getElementById('summary').innerHTML = `
+    <div class="sum-card">
+      <div class="sum-name"><span class="dot dot-g"></span>${getName(1)}</div>
+      <div class="sum-stats">
+        <div class="stat"><div class="sv">${s1.kr}</div><div class="sl">한글책 권</div></div>
+        <div class="stat"><div class="sv">${s1.en}</div><div class="sl">영어책 권</div></div>
+        <div class="stat"><div class="sv">${s1.vid}</div><div class="sl">영상 일</div></div>
+      </div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-name"><span class="dot dot-t"></span>${getName(2)}</div>
+      <div class="sum-stats">
+        <div class="stat"><div class="sv">${s2.kr}</div><div class="sl">한글책 권</div></div>
+        <div class="stat"><div class="sv">${s2.en}</div><div class="sl">영어책 권</div></div>
+        <div class="stat"><div class="sv">${s2.vid}</div><div class="sl">영상 일</div></div>
+      </div>
+    </div>`;
+}
+
+function renderCal(y,m,db) {
+  const days=dim(y,m), firstDow=dow(y,m,1);
+  const today=new Date();
+  const isNow = today.getFullYear()===y && today.getMonth()===m;
+  let html='';
+  for(let i=0;i<firstDow;i++) html+='<div class="cal-cell empty"></div>';
+  for(let d=1;d<=days;d++){
+    const w=dow(y,m,d);
+    const e=getEntry(db,y,m,d)||{};
+    const c1=e.c1||{}, c2=e.c2||{};
+    const has1=c1.kr||c1.en||c1.vid||c1.memo;
+    const has2=c2.kr||c2.en||c2.vid||c2.memo;
+    const sunC=w===0?' s-sun':w===6?' s-sat':'';
+    const todayC=isNow&&today.getDate()===d?' today':'';
+    let chips='';
+    if(has1) chips+=`<span class="chip chip-g">첫째</span>`;
+    if(has2) chips+=`<span class="chip chip-t">둘째</span>`;
+    if(e.event&&e.event.trim()) chips+=`<span class="chip chip-a">이벤트</span>`;
+    html+=`<div class="cal-cell${sunC}${todayC}" onclick="openDay(${d})">
+      <div class="day-num">${d}</div>
+      <div class="chips">${chips}</div>
+    </div>`;
+  }
+  const total=firstDow+days;
+  const rem=total%7; if(rem) for(let i=0;i<7-rem;i++) html+='<div class="cal-cell empty"></div>';
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+// ── Day Modal ─────────────────────────────────────────────────
+function openDay(d) {
+  const {y,m}=getYM(); curDay=d;
+  const db=loadDB(), e=getEntry(db,y,m,d)||{};
+  const c1=e.c1||{}, c2=e.c2||{};
+  const w=dow(y,m,d);
+  document.getElementById('dayTitle').textContent=`${y}년 ${MO[m]} ${d}일 (${DW[w]})`;
+  document.getElementById('dayName1').textContent = getName(1);
+  document.getElementById('dayName2').textContent = getName(2);
+  document.getElementById('f-event').value = e.event||'';
+  document.getElementById('f1-kr').value   = c1.kr||'';
+  document.getElementById('f1-en').value   = c1.en||'';
+  document.getElementById('f1-vid').value  = c1.vid||'';
+  document.getElementById('f1-memo').value = c1.memo||'';
+  document.getElementById('f2-kr').value   = c2.kr||'';
+  document.getElementById('f2-en').value   = c2.en||'';
+  document.getElementById('f2-vid').value  = c2.vid||'';
+  document.getElementById('f2-memo').value = c2.memo||'';
+  open('dayOverlay');
+  setTimeout(()=>document.getElementById('f-event').focus(),80);
+}
+function saveDay() {
+  const {y,m}=getYM(), db=loadDB();
+  setEntry(db,y,m,curDay,{
+    event: document.getElementById('f-event').value,
+    c1:{ kr:document.getElementById('f1-kr').value, en:document.getElementById('f1-en').value,
+         vid:document.getElementById('f1-vid').value, memo:document.getElementById('f1-memo').value },
+    c2:{ kr:document.getElementById('f2-kr').value, en:document.getElementById('f2-en').value,
+         vid:document.getElementById('f2-vid').value, memo:document.getElementById('f2-memo').value }
+  });
+  saveDB(db); closeDayModal(); render();
+}
+function closeDayModal(){close('dayOverlay'); curDay=null;}
+
+// ── Note ──────────────────────────────────────────────────────
+function saveNote() {
+  const {y,m}=getYM(), db=loadDB();
+  setNote(db,y,m,document.getElementById('noteArea').value);
+  saveDB(db);
+}
+
+// ── Reset ─────────────────────────────────────────────────────
+function resetMonth() {
+  if(!confirm('이달 기록을 초기화할까요?')) return;
+  const {y,m}=getYM(), db=loadDB(), days=dim(y,m);
+  for(let d=1;d<=days;d++) delete db[dayKey(y,m,d)];
+  delete db[noteKey(y,m)];
+  saveDB(db); render();
+}
+function resetMonthFromSettings() {
+  closeSettings(); resetMonth();
+}
+function resetAll() {
+  if(!confirm('모든 달의 기록이 삭제됩니다. 정말 삭제할까요?\n\n먼저 내보내기로 백업하는 것을 추천해요.')) return;
+  try { localStorage.removeItem(DB_KEY); } catch(e){}
+  closeSettings(); render();
+  toast('전체 데이터가 삭제됐어요.');
+}
+
+// ── Settings ──────────────────────────────────────────────────
+function openSettings(){
+  document.getElementById('name1Input').value = getName(1);
+  document.getElementById('name2Input').value = getName(2);
+  open('settingsOverlay');
+}
+function closeSettings(){close('settingsOverlay');}
+
+// ── Export / Import ───────────────────────────────────────────
+function exportData() {
+  const db = loadDB();
+  const now = new Date();
+  const fname = `엄마표영어_백업_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.json`;
+  const blob = new Blob([JSON.stringify({version:1, exported: now.toISOString(), data: db}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('📤 백업 파일이 저장됐어요!');
+}
+
+function importData(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const db = parsed.data || parsed; // version 1 has .data, legacy is raw
+      if (typeof db !== 'object') throw new Error('invalid');
+      if (!confirm('기존 데이터에 덮어쓸까요? (같은 날짜가 있으면 파일 내용으로 교체됩니다)')) return;
+      const existing = loadDB();
+      Object.assign(existing, db);
+      saveDB(existing);
+      render();
+      toast('📥 기록이 복원됐어요!');
+    } catch(err) {
+      toast('파일을 읽을 수 없어요. 올바른 백업 파일인지 확인해주세요.');
+    }
+    evt.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ── Report ────────────────────────────────────────────────────
+function openReport() {
+  const {y,m}=getYM(), db=loadDB(), days=dim(y,m);
+  let s1={kr:0,en:0,vid:0}, s2={kr:0,en:0,vid:0};
+  const written=[];
+  for(let d=1;d<=days;d++){
+    const e=getEntry(db,y,m,d);
+    if(!e) continue;
+    const c1=e.c1||{}, c2=e.c2||{};
+    s1.kr+=countBooks(c1.kr); s1.en+=countBooks(c1.en); s1.vid+=c1.vid&&c1.vid.trim()?1:0;
+    s2.kr+=countBooks(c2.kr); s2.en+=countBooks(c2.en); s2.vid+=c2.vid&&c2.vid.trim()?1:0;
+    const hasContent=e.event||(c1.kr||c1.en||c1.vid||c1.memo)||(c2.kr||c2.en||c2.vid||c2.memo);
+    if(hasContent) written.push([d,e]);
+  }
+  const lines=[];
+  lines.push(`${y}년 ${MO[m]} 엄마표 영어 월간 기록`);
+  lines.push('');
+  lines.push('[ 이달 집계 ]');
+  lines.push(`${getName(1)}  한글책 ${s1.kr}권  영어책 ${s1.en}권  영상 ${s1.vid}일`);
+  lines.push(`${getName(2)}  한글책 ${s2.kr}권  영어책 ${s2.en}권  영상 ${s2.vid}일`);
+  if(written.length){
+    lines.push('');
+    lines.push('[ 날짜별 기록 ]');
+    written.forEach(([d,e])=>{
+      const w=dow(y,m,d);
+      lines.push(`\n${m+1}/${d} (${DW[w]})`);
+      if(e.event) lines.push(`  이벤트: ${e.event}`);
+      const c1=e.c1||{}, c2=e.c2||{};
+      if(c1.kr||c1.en||c1.vid||c1.memo){
+        lines.push(`  [${getName(1)}]`);
+        if(c1.kr)   lines.push(`    한글책: ${c1.kr}`);
+        if(c1.en)   lines.push(`    영어책: ${c1.en}`);
+        if(c1.vid)  lines.push(`    영상: ${c1.vid}`);
+        if(c1.memo) lines.push(`    메모: ${c1.memo}`);
+      }
+      if(c2.kr||c2.en||c2.vid||c2.memo){
+        lines.push(`  [${getName(2)}]`);
+        if(c2.kr)   lines.push(`    한글책: ${c2.kr}`);
+        if(c2.en)   lines.push(`    영어책: ${c2.en}`);
+        if(c2.vid)  lines.push(`    영상: ${c2.vid}`);
+        if(c2.memo) lines.push(`    메모: ${c2.memo}`);
+      }
+    });
+  }
+  const mn=getNote(db,y,m);
+  if(mn){ lines.push(''); lines.push('[ 이달 전체 메모 ]'); lines.push(mn); }
+  lines.push('');
+  lines.push('위 기록을 바탕으로 두 아이의 한 달 성장과 변화를 중심으로 따뜻한 엄마표 영어 월간 보고서를 작성해줘.');
+  document.getElementById('reportText').textContent=lines.join('\n');
+  document.getElementById('copyOk').style.display='none';
+  open('reportOverlay');
+}
+function copyReport(){
+  navigator.clipboard.writeText(document.getElementById('reportText').textContent).then(()=>{
+    document.getElementById('copyOk').style.display='inline';
+    setTimeout(()=>{document.getElementById('copyOk').style.display='none';},2500);
+  });
+}
+function closeReport(){close('reportOverlay');}
+
+// ── Helpers ───────────────────────────────────────────────────
+function open(id){document.getElementById(id).classList.add('open');}
+function close(id){document.getElementById(id).classList.remove('open');}
+function closeIfOut(e,id,fn){if(e.target===document.getElementById(id)) fn();}
+
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ── Init ──────────────────────────────────────────────────────
+function init(){
+  const ySel=document.getElementById('yearSel');
+  const now=new Date();
+  for(let y=now.getFullYear()-2;y<=now.getFullYear()+1;y++){
+    const o=document.createElement('option');
+    o.value=y; o.textContent=y+'년';
+    if(y===now.getFullYear()) o.selected=true;
+    ySel.appendChild(o);
+  }
+  document.getElementById('monthSel').value=now.getMonth();
+  ySel.addEventListener('change',render);
+  document.getElementById('monthSel').addEventListener('change',render);
+  render();
+}
+init();
+</script>
+</body>
+</html>
